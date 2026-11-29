@@ -23,21 +23,26 @@ jobs:
           terraform_version: 1.11.0
 
       - name: Check AWS_ROLE_ARN is set
+        id: aws
         env:
           AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
         run: |
           if [ -z "$AWS_ROLE_ARN" ]; then
-            echo "::error::Repository variable AWS_ROLE_ARN is not set. Set it to the 'github_actions_role_arn' output of environments/bootstrap (Settings > Secrets and variables > Actions > Variables)."
-            exit 1
+            echo "::warning::Repository variable AWS_ROLE_ARN is not set; skipping AWS integration tests. Set it to the 'github_actions_role_arn' output of environments/bootstrap (Settings > Secrets and variables > Actions > Variables)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Configure AWS credentials
+        if: steps.aws.outputs.configured == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-2
 
       - name: Run integration tests
+        if: steps.aws.outputs.configured == 'true'
         run: |
           # Add test commands here
           echo "Running integration tests..."
