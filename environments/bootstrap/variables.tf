@@ -32,6 +32,12 @@ variable "github_repository" {
   default     = "vkriskanth/aws-iac-factory"
 }
 
+variable "github_repository_immutable" {
+  description = "Immutable repository identifier (owner@<owner_id>/name@<repo_id>) used in the OIDC sub claim when immutable subjects are enabled. Find it with: gh api repos/<owner>/<repo>/actions/oidc/customization/sub (sub_claim_prefix, minus 'repo:'). Empty to disable."
+  type        = string
+  default     = "vkriskanth@11816002/aws-iac-factory@1476175043"
+}
+
 variable "github_subjects" {
   description = "OIDC subject patterns (after 'repo:<repo>:') allowed to assume the CI role"
   type        = list(string)

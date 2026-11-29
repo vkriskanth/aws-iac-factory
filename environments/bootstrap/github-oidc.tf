@@ -42,7 +42,14 @@ data "aws_iam_policy_document" "github_actions_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [for s in var.github_subjects : "repo:${var.github_repository}:${s}"]
+      # Accept both the classic "repo:owner/name:..." subject and GitHub's
+      # immutable form "repo:owner@<id>/name@<id>:..." (used when the repo's
+      # OIDC customization has use_immutable_subject = true).
+      values = flatten([
+        for prefix in compact([var.github_repository, var.github_repository_immutable]) : [
+          for s in var.github_subjects : "repo:${prefix}:${s}"
+        ]
+      ])
     }
   }
 }
