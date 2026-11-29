@@ -14,9 +14,9 @@ ARG TARGETARCH
 
 # Install Terraform
 RUN ARCH="${TARGETARCH:-$(dpkg --print-architecture)}" && \
-    wget https://releases.hashicorp.com/terraform/1.9.0/terraform_1.9.0_linux_${ARCH}.zip && \
-    unzip -o terraform_1.9.0_linux_${ARCH}.zip -d /usr/local/bin && \
-    rm terraform_1.9.0_linux_${ARCH}.zip
+    wget https://releases.hashicorp.com/terraform/1.11.0/terraform_1.11.0_linux_${ARCH}.zip && \
+    unzip -o terraform_1.11.0_linux_${ARCH}.zip -d /usr/local/bin && \
+    rm terraform_1.11.0_linux_${ARCH}.zip
 
 # Install AWS CLI v2
 RUN ARCH="$(uname -m)" && \

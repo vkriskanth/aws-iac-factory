@@ -22,6 +22,15 @@ jobs:
         with:
           terraform_version: 1.11.0
 
+      - name: Check AWS_ROLE_ARN is set
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+        run: |
+          if [ -z "$AWS_ROLE_ARN" ]; then
+            echo "::error::Repository variable AWS_ROLE_ARN is not set. Set it to the 'github_actions_role_arn' output of environments/bootstrap (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
