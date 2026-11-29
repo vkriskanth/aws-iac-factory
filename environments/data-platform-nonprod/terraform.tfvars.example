@@ -11,5 +11,6 @@ az_count           = 2
 enable_nat_gateway = true
 
 aurora_database_name = "ragvectors"
+# aurora_engine_version = "16.8"  # omit to let AWS pick the current default; pin once confirmed available in-region
 aurora_min_acu       = 0.5
 aurora_max_acu       = 4

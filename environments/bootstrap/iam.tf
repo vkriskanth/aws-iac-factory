@@ -105,6 +105,8 @@ data "aws_iam_policy_document" "deployer_permissions" {
       "iam:CreatePolicyVersion",
       "iam:DeletePolicyVersion",
       "iam:ListPolicyVersions",
+      "iam:TagPolicy",
+      "iam:UntagPolicy",
       "iam:CreateServiceLinkedRole",
     ]
     resources = [
@@ -112,6 +114,37 @@ data "aws_iam_policy_document" "deployer_permissions" {
       "arn:${local.partition}:iam::${local.account_id}:policy/data-platform/*",
       "arn:${local.partition}:iam::${local.account_id}:role/aws-service-role/*",
     ]
+  }
+
+  # Lake Formation RegisterResource looks up its service-linked role by name
+  # (GetRole), so IAM evaluates the unpathed ARN, which the aws-service-role/*
+  # pattern above does not match. Create it on first use if absent.
+  statement {
+    sid    = "LakeFormationServiceLinkedRole"
+    effect = "Allow"
+    actions = [
+      "iam:GetRole",
+      "iam:ListAttachedRolePolicies",
+      "iam:ListRolePolicies",
+      "iam:GetRolePolicy",
+    ]
+    resources = [
+      "arn:${local.partition}:iam::${local.account_id}:role/AWSServiceRoleForLakeFormationDataAccess",
+      "arn:${local.partition}:iam::${local.account_id}:role/aws-service-role/lakeformation.amazonaws.com/AWSServiceRoleForLakeFormationDataAccess",
+    ]
+  }
+
+  statement {
+    sid       = "LakeFormationCreateServiceLinkedRole"
+    effect    = "Allow"
+    actions   = ["iam:CreateServiceLinkedRole"]
+    resources = ["arn:${local.partition}:iam::${local.account_id}:role/aws-service-role/lakeformation.amazonaws.com/AWSServiceRoleForLakeFormationDataAccess"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "iam:AWSServiceName"
+      values   = ["lakeformation.amazonaws.com"]
+    }
   }
 
   statement {

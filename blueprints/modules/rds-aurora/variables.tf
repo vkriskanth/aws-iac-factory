@@ -38,9 +38,9 @@ variable "master_username" {
 }
 
 variable "engine_version" {
-  description = "Aurora PostgreSQL engine version (>= 15 for the bundled pgvector)"
+  description = "Aurora PostgreSQL engine version (>= 15 for pgvector). null = let AWS pick the current default for the engine. Pin to a version confirmed available in-region via: aws rds describe-db-engine-versions --engine aurora-postgresql --query 'DBEngineVersions[].EngineVersion'"
   type        = string
-  default     = "16.6"
+  default     = null
 }
 
 variable "min_acu" {

@@ -39,7 +39,8 @@ module "platform" {
   az_count           = var.az_count
   enable_nat_gateway = var.enable_nat_gateway
 
-  aurora_database_name = var.aurora_database_name
-  aurora_min_acu       = var.aurora_min_acu
-  aurora_max_acu       = var.aurora_max_acu
+  aurora_database_name  = var.aurora_database_name
+  aurora_engine_version = var.aurora_engine_version
+  aurora_min_acu        = var.aurora_min_acu
+  aurora_max_acu        = var.aurora_max_acu
 }

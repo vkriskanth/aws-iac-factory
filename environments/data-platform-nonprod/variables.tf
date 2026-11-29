@@ -45,6 +45,12 @@ variable "aurora_database_name" {
   default     = "ragvectors"
 }
 
+variable "aurora_engine_version" {
+  description = "Aurora PostgreSQL engine version. null lets AWS pick the current default; pin to a value confirmed available in-region via 'aws rds describe-db-engine-versions --engine aurora-postgresql --region us-east-2'"
+  type        = string
+  default     = null
+}
+
 variable "aurora_min_acu" {
   description = "Aurora Serverless v2 minimum ACU"
   type        = number

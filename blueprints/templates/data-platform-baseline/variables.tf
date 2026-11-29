@@ -40,6 +40,12 @@ variable "aurora_database_name" {
   default     = "ragvectors"
 }
 
+variable "aurora_engine_version" {
+  description = "Aurora PostgreSQL engine version (>= 15 for pgvector). null lets AWS pick the current default; pin to a value confirmed available in-region."
+  type        = string
+  default     = null
+}
+
 variable "aurora_min_acu" {
   description = "Aurora Serverless v2 minimum capacity units"
   type        = number
@@ -53,7 +59,7 @@ variable "aurora_max_acu" {
 }
 
 variable "lake_formation_principals" {
-  description = "Extra IAM principal ARNs granted Lake Formation data access (analyst roles, etc.). The Glue job role is added automatically in Round 4."
+  description = "Analyst/query IAM principal ARNs granted Lake Formation read access on bronze, gold-views, and the federated silver/gold catalog. The Glue job (producer) role is granted automatically."
   type        = list(string)
   default     = []
 }

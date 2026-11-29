@@ -18,7 +18,8 @@ resource "aws_security_group" "db" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "from_sg" {
-  for_each = toset(var.allowed_security_group_ids)
+  # Keyed by list index (static); the SG ids are computed (known after apply).
+  for_each = { for i, sg in var.allowed_security_group_ids : tostring(i) => sg }
 
   security_group_id            = aws_security_group.db.id
   description                  = "PostgreSQL from approved security group"
