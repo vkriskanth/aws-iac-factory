@@ -37,6 +37,14 @@ RUN ARCH="${TARGETARCH:-$(dpkg --print-architecture)}" && \
     unzip -o tflint_linux_${ARCH}.zip -d /usr/local/bin && \
     rm tflint_linux_${ARCH}.zip
 
+# Install GitHub CLI (gh) from the official apt repo
+RUN mkdir -p -m 755 /etc/apt/keyrings && \
+    wget -qO /etc/apt/keyrings/githubcli-archive-keyring.gpg https://cli.github.com/packages/githubcli-archive-keyring.gpg && \
+    chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list && \
+    apt-get update && apt-get install -y gh && \
+    rm -rf /var/lib/apt/lists/*
+
 # Install Node.js (required for Claude Code CLI)
 # (Ubuntu 22.04's apt nodejs is v12, too old; use NodeSource 20)
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \

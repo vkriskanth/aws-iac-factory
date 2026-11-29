@@ -19,7 +19,14 @@ jobs:
         with:
           terraform_version: 1.11.0
 
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.52.0
+
       - name: Run tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           tflint --init
           tflint --recursive blueprints/ environments/

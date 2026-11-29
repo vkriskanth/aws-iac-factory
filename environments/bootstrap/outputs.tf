@@ -12,3 +12,8 @@ output "account_id" {
   description = "AWS account ID the platform is deployed into"
   value       = local.account_id
 }
+
+output "github_actions_role_arn" {
+  description = "ARN for the AWS_ROLE_ARN GitHub repo variable"
+  value       = aws_iam_role.github_actions.arn
+}

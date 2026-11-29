@@ -25,3 +25,27 @@ variable "max_session_duration" {
   type        = number
   default     = 3600
 }
+
+variable "github_repository" {
+  description = "GitHub repository (owner/name) whose Actions workflows may assume the CI role"
+  type        = string
+  default     = "vkriskanth/aws-iac-factory"
+}
+
+variable "github_subjects" {
+  description = "OIDC subject patterns (after 'repo:<repo>:') allowed to assume the CI role"
+  type        = list(string)
+  default     = ["pull_request", "ref:refs/heads/main"]
+}
+
+variable "github_actions_role_name" {
+  description = "Name of the IAM role assumed by GitHub Actions"
+  type        = string
+  default     = "github-actions-ci"
+}
+
+variable "create_github_oidc_provider" {
+  description = "Create the GitHub OIDC provider. Set false if the account already has one (only one per URL is allowed)"
+  type        = bool
+  default     = true
+}
