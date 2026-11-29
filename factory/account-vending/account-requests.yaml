@@ -1,0 +1,22 @@
+# AWS Account Vending Requests
+# Declares new accounts to be provisioned via Control Tower or AWS Organizations
+
+accounts:
+  - name: "dev-team-01"
+    email: "dev-team-01@example.com"
+    tier: "development"
+    owner: "platform-team"
+    baseline:
+      - networking
+      - security
+      - logging
+
+  - name: "prod-primary"
+    email: "prod-primary@example.com"
+    tier: "production"
+    owner: "platform-team"
+    baseline:
+      - networking
+      - security
+      - logging
+      - compliance

@@ -1,0 +1,4 @@
+terraform 1.9.0
+aws-cli 2.15.0
+checkov 3.2.0
+tflint 0.52.0

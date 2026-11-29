@@ -1,0 +1,22 @@
+{
+  "name": "AWS IaC Factory",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform",
+        "ms-vscode.makefile-tools",
+        "ms-python.python",
+        "bridgecrewio.checkov",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind,consistency=cached"
+  ],
+  "remoteUser": "vscode",
+  "postStartCommand": "make clean && make lint validate"
+}

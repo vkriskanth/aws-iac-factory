@@ -1,0 +1,5 @@
+# Checkov ignore file
+# Document policy overrides and exceptions
+
+# Example exception:
+# CKV_AWS_1: S3 bucket versioning not required for non-critical buckets
