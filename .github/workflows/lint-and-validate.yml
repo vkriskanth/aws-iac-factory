@@ -17,7 +17,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.0
+          terraform_version: 1.11.0
 
       - name: Run tflint
         run: |
@@ -27,7 +27,7 @@ jobs:
       - name: Run Checkov
         run: |
           pip install checkov
-          checkov -d blueprints/ --framework terraform
+          checkov -d blueprints/ --config-file .checkov.yaml
 
       - name: Terraform Format Check
         run: |

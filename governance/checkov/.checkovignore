@@ -1,5 +1,10 @@
 # Checkov ignore file
-# Document policy overrides and exceptions
-
+# Document policy overrides and exceptions.
+#
+# Active suppressions for this repo live in the root `.checkov.yaml`
+# (skip-check: list), each with an inline justification. That file is the
+# source of truth consumed by `make validate` and CI. This file remains as a
+# place to narrate longer-form rationale or ticket references for exceptions.
+#
 # Example exception:
 # CKV_AWS_1: S3 bucket versioning not required for non-critical buckets

@@ -30,10 +30,14 @@ make fmt
 
 ## 📋 Prerequisites
 
-- Terraform >= 1.9.0
+- Terraform >= 1.11.0
 - AWS CLI v2
 - Docker (for devcontainer)
 - asdf or mise (for toolchain management)
+
+**Data platform first-time setup:** see [docs/PREREQUISITES.md](docs/PREREQUISITES.md)
+for the one-time steps (state bucket, deployer role, integrations), and
+[docs/architecture.drawio](docs/architecture.drawio) for the architecture diagram.
 
 ## 📚 Documentation
 

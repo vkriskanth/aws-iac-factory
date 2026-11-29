@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is gitignored.
+aws_region = "us-east-2"
+
+# Principals allowed to assume the deployer role (admin user / SSO role / CI OIDC role).
+trusted_principal_arns = [
+  "arn:aws:iam::977237815226:user/dynamotest",
+]
