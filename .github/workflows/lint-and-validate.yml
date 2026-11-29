@@ -29,7 +29,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           tflint --init
-          tflint --recursive blueprints/ environments/
+          (cd blueprints && tflint --recursive)
+          (cd environments && tflint --recursive)
 
       - name: Run Checkov
         run: |

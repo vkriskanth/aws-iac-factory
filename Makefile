@@ -12,7 +12,8 @@ help:
 lint:
 	@echo "Running tflint..."
 	tflint --init
-	tflint --recursive blueprints/ environments/
+	(cd blueprints && tflint --recursive)
+	(cd environments && tflint --recursive)
 	@echo "Running cfn-lint..."
 	cfn-lint blueprints/**/*.yaml blueprints/**/*.json || true
 
