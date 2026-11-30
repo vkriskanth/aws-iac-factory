@@ -36,7 +36,6 @@ round-by-round if preferred (e.g. `-target=module.platform.module.vpc`).
 | 1 Network/KMS/SSM | `aws ssm get-parameters-by-path --path /data-platform/nonprod --recursive --region us-east-2` |
 | 2 Storage | `aws s3 ls \| grep dp-nonprod`; `aws s3tables list-table-buckets --region us-east-2` |
 | 3 Catalog/LF | `aws glue get-databases --region us-east-2`; `aws lakeformation list-resources --region us-east-2` |
-| 4 Glue ETL | `aws glue start-job-run --job-name dp-nonprod-bronze-to-silver --region us-east-2` then check run status |
 | 5 Athena | Run named query `dp-nonprod-create-gold-events-daily-view` in workgroup `dp-nonprod-wg` |
 | 6 Aurora | Connect with the master secret; `CREATE EXTENSION vector;` run a `<->` similarity query |
 

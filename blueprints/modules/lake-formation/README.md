@@ -15,7 +15,7 @@ grants** (no tag-based access control). It:
 ## Access paths (why the grants are split)
 
 - **Glue writes silver/gold via the native S3 Tables catalog** using IAM
-  `s3tables:*` (see the `glue-etl` module) — it does **not** go through Lake
+  `s3tables:*` — it does **not** go through Lake
   Formation, so producers need no LF grant on silver/gold.
 - **Athena reads silver/gold via the federated `s3tablescatalog`**, which *is*
   governed by Lake Formation — so the query principals need the federated grants

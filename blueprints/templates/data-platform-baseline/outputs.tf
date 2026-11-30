@@ -22,10 +22,6 @@ output "bronze_bucket" {
   value = module.bronze_bucket.bucket_id
 }
 
-output "glue_assets_bucket" {
-  value = module.glue_assets_bucket.bucket_id
-}
-
 output "athena_results_bucket" {
   value = module.athena_results_bucket.bucket_id
 }
@@ -36,10 +32,6 @@ output "silver_table_bucket_arn" {
 
 output "athena_workgroup" {
   value = module.athena.workgroup_name
-}
-
-output "glue_jobs" {
-  value = [module.glue_etl.bronze_to_silver_job, module.glue_etl.silver_to_gold_job]
 }
 
 output "aurora_endpoint" {

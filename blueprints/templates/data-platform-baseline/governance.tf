@@ -14,9 +14,6 @@ module "lake_formation" {
   bronze_bucket_arn = module.bronze_bucket.bucket_arn
   grant_databases   = module.glue_catalog.database_names
 
-  # Producers (the Glue job role) get write/DB-level grants on bronze.
-  data_access_principals = [module.glue_etl.glue_role_arn]
-
   # Query side (analyst roles) gets read grants on the Glue catalog DBs and the
   # federated silver/gold S3 Tables catalog.
   query_principals    = var.lake_formation_principals

@@ -20,7 +20,6 @@ locals {
   bucket_names = {
     bronze         = "${var.name_prefix}-bronze-${local.account_id}"
     athena_results = "${var.name_prefix}-athena-results-${local.account_id}"
-    glue_assets    = "${var.name_prefix}-glue-assets-${local.account_id}"
     logs           = "${var.name_prefix}-logs-${local.account_id}"
   }
 

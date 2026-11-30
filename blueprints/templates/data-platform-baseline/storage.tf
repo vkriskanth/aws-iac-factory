@@ -16,13 +16,6 @@ module "athena_results_bucket" {
   tags            = merge(local.common_tags, { Purpose = "athena-results" })
 }
 
-module "glue_assets_bucket" {
-  source      = "../../modules/s3-secure-bucket"
-  bucket_name = local.bucket_names.glue_assets
-  kms_key_arn = module.kms.key_arns["data"]
-  tags        = merge(local.common_tags, { Purpose = "glue-assets" })
-}
-
 module "logs_bucket" {
   source      = "../../modules/s3-secure-bucket"
   bucket_name = local.bucket_names.logs

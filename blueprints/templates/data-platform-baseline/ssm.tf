@@ -17,15 +17,11 @@ locals {
     "aurora/max_acu"                  = tostring(var.aurora_max_acu)
     "storage/bronze_bucket"           = module.bronze_bucket.bucket_id
     "storage/athena_results_bucket"   = module.athena_results_bucket.bucket_id
-    "storage/glue_assets_bucket"      = module.glue_assets_bucket.bucket_id
     "storage/logs_bucket"             = module.logs_bucket.bucket_id
     "storage/silver_table_bucket_arn" = module.silver_tables.table_bucket_arn
     "catalog/bronze_database"         = module.glue_catalog.bronze_database_name
     "catalog/gold_views_database"     = module.glue_catalog.gold_views_database_name
     "catalog/s3tables_catalog"        = "s3tablescatalog"
-    "glue/role_arn"                   = module.glue_etl.glue_role_arn
-    "glue/bronze_to_silver_job"       = module.glue_etl.bronze_to_silver_job
-    "glue/silver_to_gold_job"         = module.glue_etl.silver_to_gold_job
     "athena/workgroup"                = module.athena.workgroup_name
     "aurora/endpoint"                 = module.rds_aurora.cluster_endpoint
     "aurora/reader_endpoint"          = module.rds_aurora.reader_endpoint
