@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net" modified="2026-11-29T00:00:00.000Z" agent="claude-code" version="24.0.0">
+  <diagram id="data-platform" name="Data Platform">
+    <mxGraphModel dx="1600" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer account/region boundary -->
+        <mxCell id="acct" value="AWS Account 977237815226 — Region us-east-2  |  Terraform (deployer role, S3 backend use_lockfile)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1210" as="geometry" />
+        </mxCell>
+
+        <!-- ================= Band 1: Foundation & Security ================= -->
+        <mxCell id="b1label" value="Foundation &amp; Security" style="text;html=1;align=left;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="IAM&#10;data-platform-deployer role&#10;(+ Lake Formation admin + SLR creation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="S3 state bucket&#10;(use_lockfile — no DynamoDB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="KMS CMKs&#10;data / logs / secrets&#10;(key rotation on)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="SSM Parameter Store&#10;/data-platform/nonprod/*&#10;(per-env config registry)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="940" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="Secrets Manager&#10;Aurora master secret&#10;(KMS-encrypted)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ================= Band 2: Medallion pipeline ================= -->
+        <mxCell id="b2label" value="Medallion Lakehouse  (Bronze → Silver → Gold → Query)" style="text;html=1;align=left;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="500" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze" value="BRONZE&#10;General-purpose S3&#10;(raw, KMS-encrypted)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="glue1" value="Glue 6.0 PySpark&#10;bronze → silver&#10;(Iceberg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="290" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="silver" value="SILVER&#10;S3 Tables (Iceberg)&#10;namespace: silver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="540" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="glue2" value="Glue 6.0 PySpark&#10;silver → gold" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" value="GOLD&#10;S3 Tables (Iceberg), namespace: gold&#10;+ Athena views (gold_views db)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="athena" value="Athena&#10;workgroup&#10;(encrypted results)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="240" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="opbuckets" value="Operational S3 (KMS): athena-results · glue-assets (scripts/temp) · logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="350" width="700" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- flow edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="bronze" target="glue1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="glue1" target="silver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="silver" target="glue2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="glue2" target="gold"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;" edge="1" parent="1" source="gold" target="athena"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5b" value="also reads silver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#9673A6;fontSize=10;" edge="1" parent="1" source="athena" target="silver"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ================= Band 3: Governance / Catalog ================= -->
+        <mxCell id="b3label" value="Catalog &amp; Governance  (producer vs. query principals — no LF-Tags)" style="text;html=1;align=left;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="600" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Row A: core catalog + producer/query principals -->
+        <mxCell id="gluecat" value="Glue Data Catalog&#10;DB: *_bronze, *_gold_views" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="445" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lf" value="Lake Formation&#10;resource registration + direct grants&#10;(producer + query split, no LF-Tags)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="400" y="445" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="gluerole" value="IAM Glue job role (producer)&#10;(path /data-platform/)&#10;DB + data-location grants on bronze" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="445" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="analyst" value="Analyst / query principals&#10;(lake_formation_principals var — external)&#10;DESCRIBE bronze · CREATE/DROP gold_views · SELECT+DESCRIBE federated silver/gold" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="445" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Row B: S3 Tables <-> Lake Formation federation -->
+        <mxCell id="fed" value="s3tablescatalog federated Glue catalog&#10;(bootstrap: terraform_data + local-exec, one-time per account+region — no TF resource for a federated catalog)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="535" width="740" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fedlf" value="LF S3 Tables resource registration (with_federation=true)&#10;role: lakeformation-s3tables-federation (LF assumes it → s3tables:*, glue catalog/db/table)&#10;→ federated_catalog_id used by query grants below" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="800" y="535" width="700" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- governance relations (dashed unless noted) -->
+        <mxCell id="g_lf_bronze" value="resource registration (hybrid_access)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#82B366;fontSize=10;" edge="1" parent="1" source="lf" target="bronze"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_lf_fedlf" value="creates" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#82B366;fontSize=10;" edge="1" parent="1" source="lf" target="fedlf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_fed_fedlf" value="catalog must exist first (cross-stack)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;fontSize=10;" edge="1" parent="1" source="fed" target="fedlf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_fedlf_silver" value="federated: DESCRIBE ns + SELECT tables" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#82B366;fontSize=10;" edge="1" parent="1" source="fedlf" target="silver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_fedlf_gold" value="federated: DESCRIBE ns + SELECT tables" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#82B366;fontSize=10;" edge="1" parent="1" source="fedlf" target="gold"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="g_role_glue1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;" edge="1" parent="1" source="gluerole" target="glue1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_role_glue2" value="assumes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="gluerole" target="glue2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_role_bronze" value="producer: DB + data-location grants (LF)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="gluerole" target="bronze"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_role_silver" value="producer: direct IAM s3tables:* (write, no LF grant)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="gluerole" target="silver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_role_gold" value="producer: direct IAM (write, no LF grant)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="gluerole" target="gold"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="g_analyst_bronze" value="query: DESCRIBE (bronze db, LF)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="analyst" target="bronze"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_analyst_gold" value="query: DESCRIBE/CREATE_TABLE/DROP (gold_views db, LF)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="analyst" target="gold"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g_analyst_fedlf" value="query: granted DESCRIBE/SELECT on federated catalog (LF)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="analyst" target="fedlf"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ================= Band 4: VPC / Network / RAG ================= -->
+        <mxCell id="vpc" value="VPC 10.40.0.0/16 — 2 Availability Zones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="650" width="1500" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" value="Public subnets" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FD;strokeColor=#6C8EBF;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="70" y="690" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" value="Internet Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="90" y="730" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="NAT Gateway (single)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="310" y="730" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv" value="Private subnets (2 AZs)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FD;strokeColor=#6C8EBF;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="70" y="830" width="1070" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora" value="Aurora PostgreSQL&#10;Serverless v2 (engine_version: pinned or AWS default)&#10;pgvector (RAG vector store)&#10;private — IAM auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;" vertex="1" parent="1">
+          <mxGeometry x="100" y="880" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="glueconn" value="Glue connection ENIs&#10;(self-referencing SG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="880" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ifendpoints" value="VPC Interface Endpoints&#10;secretsmanager · ssm · ssmmessages · ec2messages · sts&#10;glue · athena · kms · logs · monitoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="720" y="880" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s3gw" value="S3 Gateway Endpoint (private S3/S3 Tables access)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1040" width="580" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rag" value="RAG application / embeddings&#10;(reads config from SSM, creds from Secrets Manager)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="880" width="340" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- network/db edges -->
+        <mxCell id="n1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="nat" target="igw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="n2" value="JDBC 5432" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#0E8088;fontSize=10;" edge="1" parent="1" source="glueconn" target="aurora"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="n3" value="5432 (TLS)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#0E8088;fontSize=10;" edge="1" parent="1" source="rag" target="aurora"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="n4" value="master secret" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#B85450;fontSize=10;" edge="1" parent="1" source="secrets" target="aurora"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="n5" value="jobs run in VPC (both jobs carry the Aurora connection)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#9673A6;fontSize=10;" edge="1" parent="1" source="glue2" target="glueconn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="n5b" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#9673A6;" edge="1" parent="1" source="glue1" target="glueconn"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- legend -->
+        <mxCell id="legend" value="Legend:  orange = storage (S3 / S3 Tables)   ·   purple = compute (Glue / Athena)   ·   green = catalog / governance   ·   red = IAM / KMS / secrets / principals   ·   blue = network   ·   teal = database   ·   yellow = external app (not Terraform-managed)   ·   dashed = control / grant / optional   ·   gray dashed = cross-stack ordering dependency (bootstrap → environment)" style="text;html=1;align=left;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1195" width="1560" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

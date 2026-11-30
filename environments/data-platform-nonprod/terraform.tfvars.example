@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is gitignored.
+aws_region  = "us-east-2"
+environment = "nonprod"
+name_prefix = "dp-nonprod"
+
+# From: terraform -chdir=../bootstrap output -raw deployer_role_arn
+deployer_role_arn = "arn:aws:iam::977237815226:role/data-platform-deployer"
+
+vpc_cidr           = "10.40.0.0/16"
+az_count           = 2
+enable_nat_gateway = true
+
+aurora_database_name = "ragvectors"
+# aurora_engine_version = "16.8"  # omit to let AWS pick the current default; pin once confirmed available in-region
+aurora_min_acu       = 0.5
+aurora_max_acu       = 4

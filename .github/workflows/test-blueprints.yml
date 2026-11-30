@@ -7,6 +7,10 @@ on:
       - 'tests/**'
       - '.github/workflows/test-blueprints.yml'
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,16 +20,29 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.0
+          terraform_version: 1.11.0
+
+      - name: Check AWS_ROLE_ARN is set
+        id: aws
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+        run: |
+          if [ -z "$AWS_ROLE_ARN" ]; then
+            echo "::warning::Repository variable AWS_ROLE_ARN is not set; skipping AWS integration tests. Set it to the 'github_actions_role_arn' output of environments/bootstrap (Settings > Secrets and variables > Actions > Variables)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Configure AWS credentials
+        if: steps.aws.outputs.configured == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-2
 
       - name: Run integration tests
+        if: steps.aws.outputs.configured == 'true'
         run: |
           # Add test commands here
           echo "Running integration tests..."

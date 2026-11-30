@@ -4,9 +4,11 @@
 *.tfvars
 *.tfvars.json
 !example.tfvars
+*.tfplan
 .terraform/
 .terraform.lock.hcl
 crash.log
+trust.json
 
 # IDE
 .vscode/
@@ -25,3 +27,8 @@ build/
 .env
 .env.local
 *.pem
+
+
+# temp locations
+_temp
+test.dat

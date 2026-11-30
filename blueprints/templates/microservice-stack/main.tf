@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.9.0"
+  required_version = ">= 1.11.0"
 }
 
 # Microservice Stack Blueprint
@@ -17,8 +17,9 @@ variable "vpc_cidr" {
 module "vpc" {
   source = "../../modules/vpc"
 
-  vpc_cidr            = var.vpc_cidr
-  enable_nat_gateway  = true
+  name_prefix        = var.environment
+  vpc_cidr           = var.vpc_cidr
+  enable_nat_gateway = true
 }
 
 output "vpc_id" {

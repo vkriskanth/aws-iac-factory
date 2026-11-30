@@ -12,15 +12,20 @@ help:
 lint:
 	@echo "Running tflint..."
 	tflint --init
-	tflint --recursive blueprints/ environments/
+	(cd blueprints && tflint --recursive)
+	(cd environments && tflint --recursive)
 	@echo "Running cfn-lint..."
 	cfn-lint blueprints/**/*.yaml blueprints/**/*.json || true
 
 validate:
 	@echo "Validating Terraform..."
-	terraform -chdir=environments/management validate
+	@for d in environments/management environments/bootstrap environments/data-platform-nonprod; do \
+		echo "  -> $$d"; \
+		terraform -chdir=$$d init -backend=false -input=false >/dev/null; \
+		terraform -chdir=$$d validate; \
+	done
 	@echo "Running checkov policies..."
-	checkov -d blueprints/ --framework terraform
+	checkov -d blueprints/ --config-file .checkov.yaml
 
 test:
 	@echo "Running integration tests..."

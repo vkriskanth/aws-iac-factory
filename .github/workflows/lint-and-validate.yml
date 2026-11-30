@@ -17,17 +17,25 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.0
+          terraform_version: 1.11.0
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.52.0
 
       - name: Run tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           tflint --init
-          tflint --recursive blueprints/ environments/
+          (cd blueprints && tflint --recursive)
+          (cd environments && tflint --recursive)
 
       - name: Run Checkov
         run: |
           pip install checkov
-          checkov -d blueprints/ --framework terraform
+          checkov -d blueprints/ --config-file .checkov.yaml
 
       - name: Terraform Format Check
         run: |
